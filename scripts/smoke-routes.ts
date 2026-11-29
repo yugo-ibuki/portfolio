@@ -65,3 +65,8 @@ assert.ok(swinwinHtml.includes('Design and implementation'))
 assert.ok(swinwinHtml.includes('href="https://github.com/yugo-ibuki/swinwin"'))
 assert.ok(swinwinHtml.includes('src="/assets/swinwin.png"'))
 console.log('/works/swinwin: project content and links rendered in HTML')
+
+const homeHtml = await (await fetch(new URL('/', baseUrl))).text()
+assert.ok(homeHtml.includes('href="/works/swinwin"'))
+assert.ok(homeHtml.includes('href="/background/programming_mentor_2"'))
+console.log('/: profile links to project and mentoring detail pages')

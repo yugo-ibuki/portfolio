@@ -32,6 +32,20 @@ const Page = () => {
               Hello, I&apos;m Yugo. An engineer based in Japan who designs and builds{' '}
               <span className="whitespace-nowrap">AI-driven</span> web applications.
             </p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+              I also build tools such as{' '}
+              <Link href="/works/swinwin" className="underline underline-offset-4">
+                swinwin, a macOS window switcher
+              </Link>
+              , and work with TechTrain on{' '}
+              <Link
+                href="/background/programming_mentor_2"
+                className="underline underline-offset-4"
+              >
+                programming mentoring, AI training, and university workshops
+              </Link>
+              .
+            </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/works"
