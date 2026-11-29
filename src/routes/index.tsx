@@ -1,8 +1,10 @@
+import { canonicalUrl } from '@/lib/siteSeo'
 import { createFileRoute } from '@tanstack/react-router'
 import HomePage from '@/pages/HomePage'
 
 export const Route = createFileRoute('/')({
   head: () => ({
+    links: [{ rel: 'canonical', href: canonicalUrl('/') }],
     meta: [
       { title: 'Yugo Ibuki | AI Application Engineer' },
       {

@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PresentationRouteImport } from './routes/presentation'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorksRouteImport } from './routes/works'
 import { Route as ApiGithubContributionsRouteImport } from './routes/api.github-contributions'
 import { Route as BackgroundIndexRouteImport } from './routes/background.index'
@@ -36,6 +38,16 @@ const ContactRoute = ContactRouteImport.update({
 const PresentationRoute = PresentationRouteImport.update({
   id: '/presentation',
   path: '/presentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorksRoute = WorksRouteImport.update({
@@ -64,6 +76,8 @@ export interface FileRoutesByFullPath {
   '/articles': typeof ArticlesRoute
   '/contact': typeof ContactRoute
   '/presentation': typeof PresentationRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/works': typeof WorksRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
@@ -74,6 +88,8 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesRoute
   '/contact': typeof ContactRoute
   '/presentation': typeof PresentationRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/works': typeof WorksRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
@@ -85,6 +101,8 @@ export interface FileRoutesById {
   '/articles': typeof ArticlesRoute
   '/contact': typeof ContactRoute
   '/presentation': typeof PresentationRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/works': typeof WorksRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
@@ -97,6 +115,8 @@ export interface FileRouteTypes {
     | '/articles'
     | '/contact'
     | '/presentation'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/works'
     | '/api/github-contributions'
     | '/background/$name'
@@ -107,6 +127,8 @@ export interface FileRouteTypes {
     | '/articles'
     | '/contact'
     | '/presentation'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/works'
     | '/api/github-contributions'
     | '/background/$name'
@@ -117,6 +139,8 @@ export interface FileRouteTypes {
     | '/articles'
     | '/contact'
     | '/presentation'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/works'
     | '/api/github-contributions'
     | '/background/$name'
@@ -128,6 +152,8 @@ export interface RootRouteChildren {
   ArticlesRoute: typeof ArticlesRoute
   ContactRoute: typeof ContactRoute
   PresentationRoute: typeof PresentationRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorksRoute: typeof WorksRoute
   ApiGithubContributionsRoute: typeof ApiGithubContributionsRoute
   BackgroundNameRoute: typeof BackgroundNameRoute
@@ -162,6 +188,20 @@ declare module '@tanstack/react-router' {
       path: '/presentation'
       fullPath: '/presentation'
       preLoaderRoute: typeof PresentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/works': {
@@ -200,6 +240,8 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesRoute: ArticlesRoute,
   ContactRoute: ContactRoute,
   PresentationRoute: PresentationRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorksRoute: WorksRoute,
   ApiGithubContributionsRoute: ApiGithubContributionsRoute,
   BackgroundNameRoute: BackgroundNameRoute,
