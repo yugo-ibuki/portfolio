@@ -1,6 +1,6 @@
 # Yugo Ibuki - Portfolio
 
-> Personal portfolio website of Yugo Ibuki, an AI Application Engineer based in Japan.
+Personal portfolio website of Yugo Ibuki, an AI Application Engineer based in Japan.
 
 ## About
 
@@ -13,12 +13,16 @@ Yugo Ibuki is a web developer based in Japan, passionate about building AI-drive
 - **Home** (`/`): Overview with technical skills, GitHub contributions, education history, and certifications
 - **Background** (`/background`): Professional experience, side work, and volunteer activities
 - **Works** (`/works`): Portfolio of projects and applications built
-- **Articles** (`/articles`): Writing platforms and published articles
-- **Contact** (`/contact`): Contact information for inquiries
+- **Articles** (`/articles`): Technical articles, talks, and publication contributions
+
+### Representative Detail Pages
+
+- **swinwin** (`/works/swinwin`): macOS window switcher, keyboard navigation, and source code
+- **TechTrain** (`/background/programming_mentor_2`): Programming mentoring, AI adoption support, university workshops, and linked references
 
 ## Technical Details
 
-- **Framework**: Next.js 14 with App Router
+- **Framework**: TanStack Start with TanStack Router and server-rendered React pages
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS, shadcn/ui components
 - **Hosting**: Cloudflare Workers
@@ -34,4 +38,6 @@ Yugo Ibuki is a web developer based in Japan, passionate about building AI-drive
 - Background: /background
 - Works: /works
 - Articles: /articles
-- Contact: /contact
+- swinwin project: https://y-ibuki91.app/works/swinwin
+- TechTrain mentoring, AI training, and workshops: https://y-ibuki91.app/background/programming_mentor_2
+- Sitemap: https://y-ibuki91.app/sitemap.xml
