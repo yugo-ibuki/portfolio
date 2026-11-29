@@ -8,4 +8,5 @@ export const canonicalUrl = (pathname: string) => new URL(pathname, siteOrigin).
 export const publishedPagePaths = [
   ...siteNavigation.map(({ href }) => href),
   ...internalSideWorks.map(getSideWorkHref),
+  '/works/swinwin',
 ]

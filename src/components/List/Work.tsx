@@ -49,6 +49,14 @@ export const Work: FC = () => {
               </div>
 
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                {work.name === 'swinwin' && (
+                  <Link
+                    href="/works/swinwin"
+                    className="inline-flex items-center gap-2 underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                  >
+                    About swinwin
+                  </Link>
+                )}
                 {work.github && (
                   <Link
                     href={work.github}

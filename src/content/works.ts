@@ -6,6 +6,14 @@ export type WorkEntry = {
   github?: string
 }
 
+export const swinwin: WorkEntry = {
+  name: 'swinwin',
+  description: 'A macOS window switcher that lets you pick windows across desktops and displays.',
+  url: 'https://github.com/yugo-ibuki/swinwin',
+  photo: '/assets/swinwin.png',
+  github: 'https://github.com/yugo-ibuki/swinwin',
+}
+
 export const works: WorkEntry[] = [
   {
     name: 'UnitMux',
@@ -21,11 +29,5 @@ export const works: WorkEntry[] = [
     url: 'https://summary-articles.y-ibuki91.workers.dev/',
     photo: '/assets/yoyaku.png',
   },
-  {
-    name: 'swinwin',
-    description: 'A macOS window switcher that lets you pick windows across desktops and displays.',
-    url: 'https://github.com/yugo-ibuki/swinwin',
-    photo: '/assets/swinwin.png',
-    github: 'https://github.com/yugo-ibuki/swinwin',
-  },
+  swinwin,
 ]
