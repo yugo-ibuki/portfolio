@@ -17,7 +17,7 @@ export const skills: SkillGroups = {
     },
     {
       name: 'TypeScript',
-      terms: 7,
+      terms: 7.6,
       level: 75,
     },
     {
@@ -78,6 +78,16 @@ export const skills: SkillGroups = {
       name: 'Gemini',
       terms: 2,
       level: 40,
+    },
+    {
+      name: 'MCP Servers',
+      terms: 1,
+      level: '',
+    },
+    {
+      name: 'Agent Plugins',
+      terms: 1,
+      level: '',
     },
   ],
   cloud: [
