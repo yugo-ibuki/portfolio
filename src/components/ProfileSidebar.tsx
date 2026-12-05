@@ -1,5 +1,6 @@
 'use client'
 
+import { profile } from '@/content/profile'
 import { AppLink as Link } from './AppLink'
 import { useLocation } from '@tanstack/react-router'
 import { AiFillGithub } from 'react-icons/ai'
@@ -21,8 +22,10 @@ export const ProfileSidebar = ({
     <aside className={cn('flex min-h-[calc(100vh-7rem)] flex-col gap-10', className)}>
       <div className="flex flex-col gap-4">
         <Avatar className="h-20 w-20 border border-border/50">
-          <AvatarImage src="/assets/me.jpeg" alt="Yugo Ibuki" />
-          <AvatarFallback className="text-4xl text-muted-foreground">YI</AvatarFallback>
+          <AvatarImage src={profile.photo} alt={profile.name} />
+          <AvatarFallback className="text-4xl text-muted-foreground">
+            {profile.initials}
+          </AvatarFallback>
         </Avatar>
 
         <div className="space-y-1">
@@ -32,19 +35,20 @@ export const ProfileSidebar = ({
             onClick={onNavClick}
           >
             <h2 className="text-2xl font-semibold tracking-[-0.03em] text-primary break-words">
-              Yugo Ibuki
+              {profile.name}
             </h2>
           </Link>
-          <p className="text-lg text-muted-foreground font-medium">AI Application Engineer</p>
+          <p className="text-lg text-muted-foreground font-medium">{profile.role}</p>
           <p className="text-sm text-muted-foreground flex items-center gap-1">
             <HiMapPin className="w-4 h-4" />
-            <span>Japan</span>
+            <span>{profile.location}</span>
           </p>
         </div>
 
         <p className="leading-relaxed text-muted-foreground text-sm">
-          Hello, I&apos;m Yugo. An engineer based in Japan who designs and builds{' '}
-          <span className="whitespace-nowrap">AI-driven</span> web applications.
+          {profile.introduction.before}
+          <span className="whitespace-nowrap">{profile.introduction.emphasis}</span>
+          {profile.introduction.after}
         </p>
       </div>
 
@@ -72,7 +76,7 @@ export const ProfileSidebar = ({
 
       <div className="flex gap-4 items-center mt-auto">
         <Link
-          href="https://github.com/yugo-ibuki"
+          href={profile.github}
           className="p-2 -ml-2 rounded-full text-foreground/80 hover:bg-muted hover:text-primary transition-[color,background-color,transform] duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           target="_blank"
           rel="noreferrer"

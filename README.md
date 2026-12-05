@@ -1,42 +1,47 @@
-## Portfolio
+# Portfolio
 
-## up
+TanStack Start + TypeScript のポートフォリオです。本番サイト: https://y-ibuki91.app
+
+## 開発・確認
+
+Bun をパッケージ管理に使用し、Cloudflare CLI `cf` は Node.js で実行します。
+Node.js 22.23 / 24.22 / 26.12 以上の対応系列が必要です。
 
 ```bash
+bun install --frozen-lockfile
 bun dev
 ```
 
-## local server
+ローカルURLは `http://localhost:3000` です。GitHub contributions API も試す場合は
+`.dev.vars.example` を `.dev.vars` にコピーし、GitHub の認証情報を設定してください。
 
 ```bash
-localhost:3000
+bun run lint
+bun run typecheck
+bun test
+bun run build
+bun start
 ```
 
-## production server
-
-```bash
-https://y-ibuki91.app
-```
-
-## Local verification
-
-Copy `.dev.vars.example` to `.dev.vars` and set the GitHub credentials to exercise the contributions API locally. Run `bun run cf-typegen` to regenerate the Worker binding types using the example file, without reading local secrets.
-
-With `bun dev` or `bun start` running, use `bun run test:routes` to check legacy redirects, 404 navigation, and the background detail layout. Pass a different base URL as the first argument to check another environment.
+`bun run cf-typegen` はサイトの型、`bun run mcp:typegen` は MCP の型を生成します。
+サーバー起動中に `bun run test:routes` でリダイレクト・404・詳細ページを確認できます。
 
 ## Cloudflare Workers
 
-The `release` branch is deployed automatically with Cloudflare Workers Builds.
-Set the production branch to `release` in the Worker's **Settings > Build > Branch control**.
-Merge the changes you want to publish from `main` into `release`, then push `release`.
-Pushing to `main` does not deploy to production.
-Non-production branch builds upload preview versions with `npx wrangler versions upload`.
+サイト設定は `cloudflare.config.ts`、Vite 設定は `vite.config.ts` です。
+`bun run build` はローカルビルド、`bun run deploy` はビルド後の本番デプロイです。
+`bun run preview` はビルド後にローカルでプレビューします。
+公開せず確認する場合は `bunx cf deploy --dry-run` を使用します。
 
-```bash
-bun run preview
-bun run deploy
-```
+Cloudflare Workers Builds の本番ブランチは `release` です。公開する変更を `main` から
+`release` に取り込み、`release` をpushします。`main` へのpushでは本番公開しません。
+Workers Builds のコマンドには、ビルドで `bun run build`、本番デプロイで `bun run deploy`、
+本番以外のバージョンアップロードで `bun run upload` を使用します。
 
-Cloudflare Web Analytics is enabled for `y-ibuki91.app` through Cloudflare's
-automatic setup. Do not add the manual beacon to the application because
-Cloudflare already injects one analytics snippet into each production page.
+Cloudflare Web Analytics は本番ドメインの自動挿入を利用しています。
+手動の解析スクリプトを追加しないでください。
+
+## MCP サーバー
+
+公開プロフィールや作品などをJSONで取得する、認証必須の別Workerを用意しています。
+構成・ローカル設定・Secret・デプロイ・クライアント接続は [README.mcp.md](./README.mcp.md) を参照してください。

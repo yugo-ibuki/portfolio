@@ -14,7 +14,7 @@ export default defineConfig([
       'build/**',
       'dist/**',
       'src/routeTree.gen.ts',
-      'cloudflare-env.d.ts',
+      '**/.cloudflare/**',
     ],
   },
   {
@@ -22,7 +22,7 @@ export default defineConfig([
     languageOptions: {
       parser: typescriptParser,
       parserOptions: {
-        project: './tsconfig.json',
+        project: ['./tsconfig.json', './mcp/tsconfig.json'],
         ecmaVersion: 2020,
         sourceType: 'module',
         ecmaFeatures: {

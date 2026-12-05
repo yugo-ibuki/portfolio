@@ -1,3 +1,4 @@
+import { profile } from '@/content/profile'
 import { Skill, Graduate } from '@components'
 import { Certificate } from '@components/List/Certificate'
 import { GitContribution } from '@/features/github-contributions/GitContribution'
@@ -20,31 +21,32 @@ const Page = () => {
         >
           <div className="site-gutter flex flex-col justify-center py-16 sm:py-20 lg:py-24">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-              AI Application Engineer · Japan
+              {profile.role} · {profile.location}
             </p>
             <h1
               data-pixi-glitch
               className="display-heading whitespace-nowrap text-[clamp(2rem,3.25vw,3rem)] font-normal leading-none tracking-[-0.035em]"
             >
-              Yugo <span className="ml-[0.16em] italic">Ibuki</span>
+              {profile.firstName} <span className="ml-[0.16em] italic">{profile.lastName}</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Hello, I&apos;m Yugo. An engineer based in Japan who designs and builds{' '}
-              <span className="whitespace-nowrap">AI-driven</span> web applications.
+              {profile.introduction.before}
+              <span className="whitespace-nowrap">{profile.introduction.emphasis}</span>
+              {profile.introduction.after}
             </p>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-              I also build tools such as{' '}
-              <Link href="/works/swinwin" className="underline underline-offset-4">
-                swinwin, a macOS window switcher
+              {profile.activities.before}
+              <Link href={profile.activities.work.href} className="underline underline-offset-4">
+                {profile.activities.work.label}
               </Link>
-              , and work with TechTrain on{' '}
+              {profile.activities.between}
               <Link
-                href="/background/programming_mentor_2"
+                href={profile.activities.mentoring.href}
                 className="underline underline-offset-4"
               >
-                programming mentoring, AI training, and university workshops
+                {profile.activities.mentoring.label}
               </Link>
-              .
+              {profile.activities.after}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -54,7 +56,7 @@ const Page = () => {
                 View works <FaArrowRight aria-hidden="true" />
               </Link>
               <Link
-                href="https://github.com/yugo-ibuki"
+                href={profile.github}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-3 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
@@ -67,7 +69,7 @@ const Page = () => {
             <div className="hero-visual" role="img" aria-label="Portrait of Yugo Ibuki">
               <div className="hero-portrait shrink-0 overflow-hidden rounded-[2rem] bg-muted">
                 <img
-                  src="/assets/me.jpeg"
+                  src={profile.photo}
                   alt=""
                   width={352}
                   height={352}

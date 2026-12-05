@@ -1,4 +1,4 @@
-/node_modules
+**/node_modules/
 /.next
 /.open-next
 /.wrangler
@@ -22,3 +22,7 @@
 .idea
 
 .serena
+
+!mcp/.dev.vars.example
+
+**/.cloudflare/

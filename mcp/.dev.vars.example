@@ -1,0 +1,2 @@
+# Copy to .dev.vars and replace with your own double-SHA256 token.
+MCP_AUTH_TOKEN=
