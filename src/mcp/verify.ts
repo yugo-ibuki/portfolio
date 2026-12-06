@@ -27,8 +27,15 @@ function expect(actual: unknown) {
 }
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/server/validators/cf-worker'
+import { z } from 'zod'
 import { handleMcpRequest } from './server'
-import { getPortfolio, portfolio, portfolioResultSchema, portfolioSections } from './portfolio'
+import {
+  getPortfolio,
+  portfolio,
+  portfolioResultSchema,
+  portfolioSchema,
+  portfolioSections,
+} from './portfolio'
 import { skills } from '../content/skills'
 import { works } from '../content/works'
 import { experiences } from '../content/experience'
@@ -38,6 +45,28 @@ import { sideWorks } from '../content/background'
 const token = 'a'.repeat(64)
 const env = { MCP_AUTH_TOKEN: token }
 const endpoint = 'https://portfolio-mcp.example/mcp'
+const toolNames = ['get_portfolio', ...portfolioSections.map((section) => `get_${section}`)]
+const readOnlyAnnotations = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+}
+
+function expectPortfolioResult(
+  result: { isError?: boolean; structuredContent?: unknown; content: unknown },
+  expected: ReturnType<typeof getPortfolio>
+) {
+  expect(result.isError).not.toBe(true)
+  expect(result.structuredContent).toEqual(expected)
+  const content = z
+    .array(z.object({ type: z.literal('text'), text: z.string() }))
+    .parse(result.content)
+  expect(content).toHaveLength(1)
+  for (const item of content) {
+    expect(JSON.parse(item.text)).toEqual(expected)
+  }
+}
 
 function request(headers: HeadersInit = {}, url = endpoint) {
   return new Request(url, { method: 'POST', headers, body: '{}' })
@@ -127,20 +156,34 @@ describe('public portfolio data', () => {
 })
 
 describe('MCP SDK integration', () => {
-  test('connects a current client, lists the read-only tool and retrieves every category', async () => {
+  test('discovers all read-only tools and retrieves all data and dedicated categories', async () => {
     const client = await connectClient()
     try {
       const list = await client.listTools()
-      expect(list.tools.map((tool) => tool.name)).toEqual(['get_portfolio'])
-      expect(list.tools[0]?.annotations?.readOnlyHint).toBe(true)
+      expect(list.tools.map((tool) => tool.name)).toEqual(toolNames)
+      for (const tool of list.tools) {
+        expect(tool.annotations).toEqual(readOnlyAnnotations)
+      }
       const all = await client.callTool({ name: 'get_portfolio', arguments: {} })
-      expect(all.isError).not.toBe(true)
-      expect(all.structuredContent).toEqual(getPortfolio())
-      expect(all.content).toEqual([{ type: 'text', text: JSON.stringify(getPortfolio()) }])
+      expectPortfolioResult(all, getPortfolio())
       for (const section of portfolioSections) {
-        const result = await client.callTool({ name: 'get_portfolio', arguments: { section } })
-        expect(result.isError).not.toBe(true)
-        expect(result.structuredContent).toEqual(getPortfolio(section))
+        const tool = list.tools.find((entry) => entry.name === `get_${section}`)
+        assert.ok(tool)
+        expect(tool.inputSchema.properties).toEqual({})
+        expect(tool.inputSchema.required ?? []).toEqual([])
+        assert.ok(tool.outputSchema)
+        const expectedOutput = z.toJSONSchema(
+          z.object({ section: z.literal(section), data: portfolioSchema.shape[section] })
+        )
+        // Compare the advertised JSON without Zod's non-JSON standard-schema metadata.
+        expect(tool.outputSchema).toEqual(JSON.parse(JSON.stringify(expectedOutput)))
+        const result = await client.callTool({ name: `get_${section}`, arguments: {} })
+        expectPortfolioResult(result, getPortfolio(section))
+        const legacyArgument = await client.callTool({
+          name: 'get_portfolio',
+          arguments: { section },
+        })
+        expectPortfolioResult(legacyArgument, getPortfolio(section))
       }
       const invalid = await client.callTool({
         name: 'get_portfolio',
@@ -155,9 +198,7 @@ describe('MCP SDK integration', () => {
     const clients = await Promise.all([connectClient(), connectClient()])
     try {
       const results = await Promise.all(
-        clients.map((client) =>
-          client.callTool({ name: 'get_portfolio', arguments: { section: 'profile' } })
-        )
+        clients.map((client) => client.callTool({ name: 'get_profile', arguments: {} }))
       )
       expect(results[0].structuredContent).toEqual(results[1].structuredContent)
     } finally {
@@ -201,14 +242,30 @@ describe('MCP SDK integration', () => {
     })
     expect(initialized.result.serverInfo.name).toBe('yugo-ibuki-portfolio')
     const listed = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' })
-    expect(listed.result.tools[0].name).toBe('get_portfolio')
+    expect(listed.result.tools.map((tool: { name: string }) => tool.name)).toEqual(toolNames)
     const called = await rpc({
       jsonrpc: '2.0',
       id: 3,
       method: 'tools/call',
       params: { name: 'get_portfolio', arguments: { section: 'skills' } },
     })
-    expect(called.result.structuredContent).toEqual(getPortfolio('skills'))
+    expectPortfolioResult(called.result, getPortfolio('skills'))
+    const all = await rpc({
+      jsonrpc: '2.0',
+      id: 4,
+      method: 'tools/call',
+      params: { name: 'get_portfolio', arguments: {} },
+    })
+    expectPortfolioResult(all.result, getPortfolio())
+    for (const [index, section] of portfolioSections.entries()) {
+      const dedicated = await rpc({
+        jsonrpc: '2.0',
+        id: index + 5,
+        method: 'tools/call',
+        params: { name: `get_${section}`, arguments: {} },
+      })
+      expectPortfolioResult(dedicated.result, getPortfolio(section))
+    }
   })
 })
 

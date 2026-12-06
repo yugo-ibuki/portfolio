@@ -1,7 +1,7 @@
 # MCP サーバー
 
 サイトとは別の Cloudflare Worker `yugo-ibuki-portfolio-mcp` を起動できます。
-エンドポイントは `/mcp` です。ツール `get_portfolio` は公開プロフィール、スキル、作品と
+エンドポイントは `/mcp` です。ツールは公開プロフィール、スキル、作品と
 swinwin の詳細、副業・メンタリング、職歴、学歴、資格、出版、登壇、ボランティア、記事の
 情報を JSON で返します。サイトと同じ `src/content` を参照し、内部ページ・画像の URL は
 本番サイトの絶対 URL に変換します。GitHub の動的なコントリビューションや認証情報は含みません。
@@ -77,9 +77,26 @@ Streamable HTTP 対応クライアントに URL と次のヘッダーを設定�
 Authorization: Bearer <token>
 ```
 
-`get_portfolio` の `section` を省略すると全体、指定するとそのカテゴリを返します。
-指定可能な値は `profile`, `skills`, `works`, `background`, `experience`, `education`,
-`certificates`, `publications`, `presentations`, `volunteer`, `articles` です。
+全体の取得には `get_portfolio`、カテゴリごとの取得には次の専用ツールを使います。
+いずれも引数 `{}` で呼び出せます。
+
+| ツール | 取得する情報 |
+| --- | --- |
+| `get_portfolio` | 全カテゴリ |
+| `get_profile` | プロフィール・自己紹介・活動リンク |
+| `get_skills` | カテゴリ別のスキル・経験年数・習熟度 |
+| `get_works` | 作品・ソースと公開先のリンク・詳細 |
+| `get_background` | 副業・メンタリング・参考リンク |
+| `get_experience` | 職歴・役職・在籍期間 |
+| `get_education` | 学歴・所在地・専攻 |
+| `get_certificates` | 資格・スコア・レベル |
+| `get_publications` | 出版・公開日・貢献内容 |
+| `get_presentations` | 登壇・説明・リンク |
+| `get_volunteer` | ボランティア活動・関連リンク |
+| `get_articles` | 記事・説明・リンク |
+
+互換性のため、従来の `get_portfolio` の任意引数 `section` も引き続き使えます。
+値には専用ツール名の `get_` を除いたカテゴリ名を指定します。
 戻り値は `{ "section": "all または指定カテゴリ", "data": ... }` で、
 `structuredContent` とテキストの両方に同じ JSON を含めます。`skills` の `terms` は公開中の
 経験年数で、日付の `null` や会社名の伏字もサイトの値を保持します。
@@ -100,6 +117,6 @@ curl -sS "$MCP_URL" \
   -H "Authorization: Bearer $MCP_TOKEN" \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
-  --data '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_portfolio","arguments":{"section":"profile"}}}'
+  --data '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_profile","arguments":{}}}'
 unset MCP_TOKEN
 ```
