@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title">
+  <title id="title">trev terminal diff preview</title>
+  <rect width="800" height="500" fill="#151923"/>
+  <rect x="40" y="66" width="720" height="368" rx="16" fill="#1c2230" stroke="#465168" stroke-width="2"/>
+  <path d="M40 123h720M246 123v258M40 381h720" fill="none" stroke="#465168" stroke-width="2"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace">
+    <text x="65" y="103" fill="#f0f3fa" font-size="26" font-weight="700">trev</text>
+    <text x="735" y="101" fill="#b0bfd7" font-size="18" text-anchor="end">main … HEAD</text>
+    <rect x="52" y="172" width="182" height="36" rx="4" fill="#313d52"/>
+    <g fill="#b0bfd7" font-size="20">
+      <text x="64" y="153">FILES</text>
+      <text x="64" y="196" fill="#f0f3fa">src/review.ts</text>
+      <text x="64" y="234">README.md</text>
+      <text x="270" y="153">src/review.ts</text>
+      <text x="64" y="414">j/k move   / search   ? help</text>
+    </g>
+    <text x="270" y="204" fill="#d3dceb" font-size="22">function review(diff) {</text>
+    <path d="M247 221h512v36H247z" fill="#3a2530"/>
+    <path d="M247 257h512v36H247z" fill="#203931"/>
+    <text x="270" y="246" fill="#ffabb8" font-size="22" xml:space="preserve">-   return diff.files</text>
+    <text x="270" y="282" fill="#a0ecc2" font-size="22" xml:space="preserve">+   return diff.changedFiles</text>
+    <text x="270" y="326" fill="#d3dceb" font-size="22">}</text>
+  </g>
+</svg>

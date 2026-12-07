@@ -59,6 +59,8 @@ console.log('/sitemap.xml and /robots.txt: published page discovery verified')
 
 const worksHtml = await (await fetch(new URL('/works', baseUrl))).text()
 assert.ok(worksHtml.includes('href="/works/swinwin"'))
+assert.ok(worksHtml.includes('href="https://github.com/yugo-ibuki/trev"'))
+assert.ok(worksHtml.includes('src="/assets/trev.svg"'))
 const swinwinHtml = await (await fetch(new URL('/works/swinwin', baseUrl))).text()
 assert.match(swinwinHtml, /<h1\b[^>]*>swinwin<\/h1>/)
 assert.ok(swinwinHtml.includes('Design and implementation'))

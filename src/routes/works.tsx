@@ -10,7 +10,7 @@ export const Route = createFileRoute('/works')({
       {
         name: 'description',
         content:
-          'Explore projects by Yugo Ibuki, including UnitMux, Yoyaku article summaries, and the swinwin macOS window switcher.',
+          'Explore projects by Yugo Ibuki, including UnitMux, Yoyaku article summaries, the swinwin macOS window switcher, and trev for reviewing Git diffs in the terminal.',
       },
     ],
   }),

@@ -30,4 +30,12 @@ export const works: WorkEntry[] = [
     photo: '/assets/yoyaku.png',
   },
   swinwin,
+  {
+    name: 'trev',
+    description:
+      'A terminal tool with Vim-style controls for reviewing Git diffs, including AI-generated changes.',
+    url: 'https://github.com/yugo-ibuki/trev',
+    photo: '/assets/trev.svg',
+    github: 'https://github.com/yugo-ibuki/trev',
+  },
 ]
