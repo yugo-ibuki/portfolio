@@ -172,13 +172,12 @@ export const portfolio = portfolioSchema.parse({
     },
   },
   skills,
-  works: works.map((work) => ({
+  works: works.map(({ aboutHref, ...work }) => ({
     ...work,
     url: canonicalUrl(work.url),
     photo: canonicalUrl(work.photo),
-    ...(work.name === 'swinwin'
-      ? { pageUrl: canonicalUrl('/works/swinwin'), details: swinwinDetails }
-      : {}),
+    ...(aboutHref ? { pageUrl: canonicalUrl(aboutHref) } : {}),
+    ...(work.name === 'swinwin' ? { details: swinwinDetails } : {}),
   })),
   background: sideWorks.map((work) => ({
     ...work,

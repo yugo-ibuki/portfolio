@@ -20,6 +20,7 @@ import { Route as ApiGithubContributionsRouteImport } from './routes/api.github-
 import { Route as BackgroundIndexRouteImport } from './routes/background.index'
 import { Route as BackgroundNameRouteImport } from './routes/background.$name'
 import { Route as WorksSwinwinRouteImport } from './routes/works_.swinwin'
+import { Route as WorksTrevRouteImport } from './routes/works_.trev'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const WorksSwinwinRoute = WorksSwinwinRouteImport.update({
   path: '/works/swinwin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorksTrevRoute = WorksTrevRouteImport.update({
+  id: '/works_/trev',
+  path: '/works/trev',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
   '/works/swinwin': typeof WorksSwinwinRoute
+  '/works/trev': typeof WorksTrevRoute
   '/background/': typeof BackgroundIndexRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
   '/works/swinwin': typeof WorksSwinwinRoute
+  '/works/trev': typeof WorksTrevRoute
   '/background': typeof BackgroundIndexRoute
 }
 export interface FileRoutesById {
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
   '/works_/swinwin': typeof WorksSwinwinRoute
+  '/works_/trev': typeof WorksTrevRoute
   '/background/': typeof BackgroundIndexRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/api/github-contributions'
     | '/background/$name'
     | '/works/swinwin'
+    | '/works/trev'
     | '/background/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/api/github-contributions'
     | '/background/$name'
     | '/works/swinwin'
+    | '/works/trev'
     | '/background'
   id:
     | '__root__'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/api/github-contributions'
     | '/background/$name'
     | '/works_/swinwin'
+    | '/works_/trev'
     | '/background/'
   fileRoutesById: FileRoutesById
 }
@@ -170,6 +182,7 @@ export interface RootRouteChildren {
   ApiGithubContributionsRoute: typeof ApiGithubContributionsRoute
   BackgroundNameRoute: typeof BackgroundNameRoute
   WorksSwinwinRoute: typeof WorksSwinwinRoute
+  WorksTrevRoute: typeof WorksTrevRoute
   BackgroundIndexRoute: typeof BackgroundIndexRoute
 }
 
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorksSwinwinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/works_/trev': {
+      id: '/works_/trev'
+      path: '/works/trev'
+      fullPath: '/works/trev'
+      preLoaderRoute: typeof WorksTrevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -266,6 +286,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGithubContributionsRoute: ApiGithubContributionsRoute,
   BackgroundNameRoute: BackgroundNameRoute,
   WorksSwinwinRoute: WorksSwinwinRoute,
+  WorksTrevRoute: WorksTrevRoute,
   BackgroundIndexRoute: BackgroundIndexRoute,
 }
 export const routeTree = rootRouteImport

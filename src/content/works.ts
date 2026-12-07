@@ -4,6 +4,7 @@ export type WorkEntry = {
   url: string
   photo: string
   github?: string
+  aboutHref?: `/works/${string}`
 }
 
 export const swinwin: WorkEntry = {
@@ -12,7 +13,18 @@ export const swinwin: WorkEntry = {
   url: 'https://github.com/yugo-ibuki/swinwin',
   photo: '/assets/swinwin.png',
   github: 'https://github.com/yugo-ibuki/swinwin',
+  aboutHref: '/works/swinwin',
 }
+
+export const trev = {
+  name: 'trev',
+  description:
+    'A terminal tool with Vim-style controls for reviewing Git diffs, including AI-generated changes.',
+  url: 'https://github.com/yugo-ibuki/trev',
+  photo: '/assets/trev.svg',
+  github: 'https://github.com/yugo-ibuki/trev',
+  aboutHref: '/works/trev',
+} satisfies WorkEntry
 
 export const works: WorkEntry[] = [
   {
@@ -30,12 +42,5 @@ export const works: WorkEntry[] = [
     photo: '/assets/yoyaku.png',
   },
   swinwin,
-  {
-    name: 'trev',
-    description:
-      'A terminal tool with Vim-style controls for reviewing Git diffs, including AI-generated changes.',
-    url: 'https://github.com/yugo-ibuki/trev',
-    photo: '/assets/trev.svg',
-    github: 'https://github.com/yugo-ibuki/trev',
-  },
+  trev,
 ]

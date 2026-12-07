@@ -18,6 +18,7 @@ Yugo Ibuki is a web developer based in Japan, passionate about building AI-drive
 ### Representative Detail Pages
 
 - **swinwin** (`/works/swinwin`): macOS window switcher, keyboard navigation, and source code
+- **trev** (`/works/trev`): terminal Git diff reviewer with Vim-style controls, setup, and source code
 - **TechTrain** (`/background/programming_mentor_2`): Programming mentoring, AI adoption support, university workshops, and linked references
 
 ## Technical Details
@@ -39,5 +40,6 @@ Yugo Ibuki is a web developer based in Japan, passionate about building AI-drive
 - Works: /works
 - Articles: /articles
 - swinwin project: https://y-ibuki91.app/works/swinwin
+- trev project: https://y-ibuki91.app/works/trev
 - TechTrain mentoring, AI training, and workshops: https://y-ibuki91.app/background/programming_mentor_2
 - Sitemap: https://y-ibuki91.app/sitemap.xml

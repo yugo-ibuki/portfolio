@@ -22,6 +22,7 @@ describe('Work', () => {
     expect(markup).toContain('data-work-layout="editorial"')
 
     expect(document.querySelector('a[href="/works/swinwin"]')?.textContent).toBe('About swinwin')
+    expect(document.querySelector('a[href="/works/trev"]')?.textContent).toBe('About trev')
 
     for (const work of works) {
       expect(document.body.textContent).toContain(work.name)
