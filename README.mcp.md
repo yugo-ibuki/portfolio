@@ -68,6 +68,17 @@ Cloudflare ダッシュボードの専用 Worker の **Settings > Variables and 
 `mcp:build` はローカルビルドで、Cloudflare へ公開しません。
 公開前の確認には `(cd mcp && bunx cf deploy --dry-run)` を使用できます。
 
+### GitHub push による自動デプロイ
+
+Cloudflare Workers Builds で `yugo-ibuki/portfolio` を接続し、`main` への push で
+MCP Worker を本番デプロイする設定です。他のブランチのプレビュービルドは無効です。
+設定は専用 Worker の **設定 > ビルド** で管理します。ルートディレクトリは `/`、
+デプロイコマンドは `bun run mcp:deploy` です。`cf deploy` がビルドも行うため、
+ビルドコマンドは空欄にしています。ビルド環境は `NODE_VERSION=26.14.0`、`BUN_VERSION=1.3.6` です。
+
+認証には Worker に登録済みの `MCP_AUTH_TOKEN` Secret を引き続き使用し、GitHub や
+ビルド変数へコピーしません。上記のコマンドによる手動デプロイも可能です。
+
 ### MCP クライアントと curl から使う
 
 Streamable HTTP 対応クライアントに URL と次のヘッダーを設定します。
