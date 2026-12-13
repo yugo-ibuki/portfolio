@@ -16,7 +16,7 @@ export type Daily = {
   browsers: Breakdown[]
   os: Breakdown[]
   lcpMs: number | null
-  sampled: boolean
+  sampled: boolean | null // The dashboard export may omit the sampling interval.
 }
 
 export type DashboardData = {

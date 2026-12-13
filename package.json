@@ -7,8 +7,8 @@
     "dev": "cf dev",
     "build": "cf build",
     "start": "vite preview",
-    "typecheck": "bun run cf-typegen && bun run mcp:typegen && tsc --noEmit && tsc --noEmit -p mcp/tsconfig.json",
-    "lint": "eslint src",
+    "typecheck": "bun run cf-typegen && bun run mcp:typegen && tsc --noEmit && tsc --noEmit -p mcp/tsconfig.json && bun run analytics:typecheck",
+    "lint": "eslint src analytics/src analytics/tests analytics/*.ts",
     "test": "bun test",
     "test:routes": "bun scripts/smoke-routes.ts",
     "cf:build": "cf build",
@@ -19,7 +19,11 @@
     "mcp:dev": "cd mcp && cf dev",
     "mcp:build": "cd mcp && cf build",
     "mcp:deploy": "cd mcp && cf deploy",
-    "mcp:typegen": "cd mcp && cf workers types"
+    "mcp:typegen": "cd mcp && cf workers types",
+    "analytics:dev": "cd analytics && vite",
+    "analytics:build": "cd analytics && vite build",
+    "analytics:deploy": "cd analytics && vite build && cf deploy --prebuilt",
+    "analytics:typecheck": "cd analytics && cf workers types && tsc --noEmit"
   },
   "dependencies": {
     "@cfworker/json-schema": "^4.1.8",
@@ -46,6 +50,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.0.0",
     "date-fns-tz": "^3.1.3",
+    "jose": "^6.2.19",
     "lucide-react": "^0.544.0",
     "next-themes": "^0.4.6",
     "pixi-filters": "6.1.5",
