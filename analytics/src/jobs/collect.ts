@@ -1,3 +1,4 @@
+import { fetchDay, hasCollectionCredentials } from '../cloudflare'
 import { shiftDay, todayJst } from '../dates'
 import { readDays, saveDay } from '../storage'
 import type { Daily } from '../types'
@@ -5,7 +6,7 @@ import type { Daily } from '../types'
 export const collectDaily = async (
   db: D1Database,
   now: Date,
-  fetchDay: (date: string) => Promise<Daily>
+  loadDay: (date: string) => Promise<Daily>
 ): Promise<void> => {
   const yesterday = shiftDay(todayJst(now), -1)
   // Six complete days leave headroom inside the provider's rolling seven-day window.
@@ -17,7 +18,7 @@ export const collectDaily = async (
     const date = shiftDay(firstDay, offset)
     if (date !== yesterday && existing.has(date)) continue
     try {
-      const day = await fetchDay(date)
+      const day = await loadDay(date)
       if (day.date !== date) throw new Error('Collection date mismatch')
       await saveDay(db, day)
     } catch {
@@ -27,4 +28,18 @@ export const collectDaily = async (
   }
 
   if (failures.length > 0) throw new Error(`Daily collection failed: ${failures.join(', ')}`)
+}
+
+export const handleScheduled = async (
+  event: ScheduledController,
+  env: Cloudflare.Env
+): Promise<void> => {
+  if (!hasCollectionCredentials(env)) throw new Error('Collection is not configured')
+  await collectDaily(env.DB, new Date(event.scheduledTime), (date) =>
+    fetchDay(date, {
+      accountId: env.ANALYTICS_ACCOUNT_ID,
+      siteTag: env.ANALYTICS_SITE_TAG,
+      token: env.ANALYTICS_API_TOKEN,
+    })
+  )
 }

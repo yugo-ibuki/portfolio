@@ -3,7 +3,8 @@ import { generateKeyPair, SignJWT } from 'jose'
 import type { JWTPayload, JWTVerifyGetKey } from 'jose'
 import { hasOwnerAccess, isLocalDevelopment } from '../src/access'
 import { dashboardRange, loadDashboard } from '../src/dashboard'
-import worker, { createRequestHandler, handleRequest } from '../src/index'
+import worker from '../src/index'
+import { createRequestHandler } from '../src/server'
 import type { Daily } from '../src/types'
 
 const config = {
@@ -230,10 +231,10 @@ describe('Worker HTTP access and API responses', () => {
   test('blocks unauthenticated HTML, assets, API, and production loopback requests', async () => {
     const { env } = environment()
     for (const path of ['/', '/assets/app.js', '/api/dashboard', '/api/other']) {
-      expect((await handleRequest(request(path), env)).status).toBe(403)
+      expect((await worker.fetch(request(path), env)).status).toBe(403)
     }
-    expect((await handleRequest(new Request('http://localhost:3000/'), env)).status).toBe(403)
-    expect((await handleRequest(request('/', 'not-a-jwt'), env)).status).toBe(403)
+    expect((await worker.fetch(new Request('http://localhost:3000/'), env)).status).toBe(403)
+    expect((await worker.fetch(request('/', 'not-a-jwt'), env)).status).toBe(403)
   })
 
   test('serves owner HTML and API, returns HEAD without a body, rejects mutation', async () => {

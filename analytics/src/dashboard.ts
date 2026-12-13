@@ -1,3 +1,4 @@
+import { hasCollectionCredentials } from './cloudflare'
 import { isValidDay, shiftDay, todayJst } from './dates'
 import { readDays } from './storage'
 import type { DashboardData } from './types'
@@ -16,11 +17,6 @@ export const dashboardRange = (url: URL, now = new Date()) => {
   if (!isValidDay(previousStart)) throw new RangeError('Invalid date range')
   return { start, end, today, previousStart, previousEnd }
 }
-
-export const hasCollectionCredentials = (env: Cloudflare.Env): boolean =>
-  [env.ANALYTICS_ACCOUNT_ID, env.ANALYTICS_SITE_TAG, env.ANALYTICS_API_TOKEN].every(
-    (value) => typeof value === 'string' && value.trim().length > 0
-  )
 
 export const loadDashboard = async (
   url: URL,

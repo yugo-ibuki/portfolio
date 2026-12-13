@@ -2,6 +2,7 @@
 
 `y-ibuki91.app` の Cloudflare Web Analytics を集計し、本人用のダッシュボードに表示します。
 公開サイトと MCP とは別の Worker です。サイト側の計測タグは既存の自動挿入を使います。
+[Worker の入口](./src/index.ts) はハンドラーの登録だけを行い、HTTP リクエストは [handleRequest()](./src/server.ts)、定期実行は [handleScheduled()](./src/jobs/collect.ts) が処理します。
 
 ## 画面を開く
 
@@ -33,7 +34,7 @@ DB に [初期 SQL](./migrations/0001_daily_analytics.sql) を一度実行しま
 
 ## 日次バッチ
 
-1. [Cron の設定](./cloudflare.config.ts) により、毎日 16:00 UTC（翌日 01:00 JST）に [scheduled()](./src/index.ts) が起動します。
+1. [Cron の設定](./cloudflare.config.ts) により、毎日 16:00 UTC（翌日 01:00 JST）に [handleScheduled()](./src/jobs/collect.ts) が起動します。
 2. [collectDaily()](./src/jobs/collect.ts) が前日と直近6日間の未取得日を選びます。初回は最大6日分です。[Web Analytics の保存期間](https://developers.cloudflare.com/web-analytics/faq/) を考慮し、7日以内に収まる完了日を対象にしています。
 3. [fetchDay()](./src/cloudflare.ts) が GraphQL で対象ホストのボットを除くデータを取得します。日付の境界は日本時間の午前0時から翌日の午前0時直前までです。
 4. [saveDay()](./src/storage.ts) が日付をキーに D1 の `daily_analytics` を更新します。保存するのは項目別の集計で、IP や属性の組み合わせは保存しません。取得できない日は既存の値を保持し、失敗した日付をエラーに記録します。

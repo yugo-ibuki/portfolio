@@ -2,6 +2,11 @@ import { z } from 'zod'
 import { dayBounds } from './dates'
 import type { Breakdown, Daily } from './types'
 
+export const hasCollectionCredentials = (env: Cloudflare.Env): boolean =>
+  [env.ANALYTICS_ACCOUNT_ID, env.ANALYTICS_SITE_TAG, env.ANALYTICS_API_TOKEN].every(
+    (value) => typeof value === 'string' && value.trim().length > 0
+  )
+
 const GROUP_LIMIT = 10_000
 const HOST = 'y-ibuki91.app'
 const filter = `{
