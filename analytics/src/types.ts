@@ -19,6 +19,17 @@ export type Daily = {
   sampled: boolean | null // The dashboard export may omit the sampling interval.
 }
 
+// Totals per page and JST date. Never send page-view IDs to the dashboard.
+export type EngagementRow = {
+  date: string
+  path: string
+  views: number
+  visibleMs: number
+  scrollDepth: number
+  githubClicks: number
+  contactClicks: number
+}
+
 export type DashboardData = {
   start: string
   end: string
@@ -26,4 +37,6 @@ export type DashboardData = {
   isDemo: boolean
   days: Daily[]
   previous: Daily[]
+  engagement: EngagementRow[]
+  githubProjects: (Breakdown & { date: string })[]
 }

@@ -25,6 +25,7 @@ import {
   sum,
 } from './metrics'
 import './style.css'
+import { Engagement } from './Engagement'
 
 const colors = ['#217b70', '#a5b9ac', '#aaa1c6', '#dfb88c', '#7d9eb8', '#d3d7d2']
 const countryNames = new Intl.DisplayNames(['ja'], { type: 'region' })
@@ -526,6 +527,11 @@ function Dashboard({ data }: { data: DashboardData }) {
           </div>
         </section>
       </div>
+      <Engagement
+        rows={data.engagement ?? []}
+        projects={data.githubProjects ?? []}
+        selected={selected}
+      />
       <Performance dates={dates} days={data.days} />
       <footer>
         <span>PORTFOLIO / ANALYTICS</span>

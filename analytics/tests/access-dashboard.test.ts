@@ -57,6 +57,7 @@ const environment = (days: Daily[] = []) => {
     ...config,
     ANALYTICS_LOCAL_D1: 'false',
     DB: {
+      batch: async () => [{ results: [] }, { results: [] }],
       prepare: () => ({
         bind: (start: string, end: string) => ({
           all: async () => {
@@ -206,6 +207,8 @@ describe('completed-day dashboard ranges', () => {
     expect(result.isDemo).toBe(false)
     expect(result.days).toEqual([])
     expect(result.previous).toEqual([])
+    expect(result.engagement).toEqual([])
+    expect(result.githubProjects).toEqual([])
   })
 
   test('local D1 requires the explicit local binding', async () => {
@@ -221,6 +224,8 @@ describe('completed-day dashboard ranges', () => {
     expect(result.isDemo).toBe(true)
     expect(result.days).toHaveLength(7)
     expect(result.previous).toHaveLength(7)
+    expect(result.engagement.length).toBeGreaterThan(0)
+    expect(result.githubProjects.length).toBeGreaterThan(0)
     expect(reads).toHaveLength(0)
   })
 })

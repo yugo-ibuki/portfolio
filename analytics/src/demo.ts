@@ -42,3 +42,25 @@ export function demoDays(start: string, end: string): Daily[] {
   }
   return days
 }
+
+export function demoEngagement(days: Daily[]) {
+  const engagement = days.flatMap((day) =>
+    day.pages.map(({ label: path, value: views }, index) => ({
+      date: day.date,
+      path,
+      views,
+      visibleMs: views * (16_000 + 13_500 * index),
+      scrollDepth: views * (39 + 12 * index),
+      githubClicks: path.startsWith('/works') ? Math.floor(views / 3) : 0,
+      contactClicks: path === '/' && views >= 10 ? 1 : 0,
+    }))
+  )
+  const githubProjects = engagement
+    .filter((page) => page.githubClicks > 0)
+    .map((page) => ({
+      date: page.date,
+      label: page.path === '/works/trev' ? 'trev' : 'unitmux',
+      value: page.githubClicks,
+    }))
+  return { engagement, githubProjects }
+}

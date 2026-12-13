@@ -1,6 +1,6 @@
 import { hasCollectionCredentials } from './cloudflare'
 import { isValidDay, shiftDay, todayJst } from './dates'
-import { readDays } from './storage'
+import { readDays, readEngagement } from './storage'
 import type { DashboardData } from './types'
 
 export const dashboardRange = (url: URL, now = new Date()) => {
@@ -30,15 +30,19 @@ export const loadDashboard = async (
     isLocal &&
     env.ANALYTICS_LOCAL_D1 !== 'true' &&
     !hasCollectionCredentials(env)
-  const allDays = isDemo
-    ? (await import('./demo')).demoDays(previousStart, end)
+  const demo = isDemo ? await import('./demo') : null
+  const allDays = demo
+    ? demo.demoDays(previousStart, end)
     : await readDays(env.DB, previousStart, end)
+  const days = allDays.filter((day) => day.date >= start)
+  const events = demo ? demo.demoEngagement(days) : await readEngagement(env.DB, start, end)
   return {
     start,
     end,
     today,
     isDemo,
-    days: allDays.filter((day) => day.date >= start),
+    days,
     previous: allDays.filter((day) => day.date < start),
+    ...events,
   }
 }

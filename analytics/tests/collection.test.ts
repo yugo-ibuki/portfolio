@@ -2,11 +2,14 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { Database } from 'bun:sqlite'
 import { dayBounds, isValidDay, shiftDay, todayJst } from '../src/dates'
 import { collectDaily } from '../src/jobs/collect'
-import { readDays, saveDay } from '../src/storage'
+import { readDays, readEngagement, saveDay } from '../src/storage'
 import type { Daily } from '../src/types'
 
 const migration = await Bun.file(
   new URL('../migrations/0001_daily_analytics.sql', import.meta.url)
+).text()
+const engagementMigration = await Bun.file(
+  new URL('../migrations/0002_page_engagement.sql', import.meta.url)
 ).text()
 let sqlite: Database
 let db: D1Database
@@ -14,8 +17,10 @@ let db: D1Database
 beforeEach(() => {
   sqlite = new Database(':memory:')
   sqlite.exec(migration)
+  sqlite.exec(engagementMigration)
   // Run production SQL against SQLite, adapting only D1's async statement interface.
   db = {
+    batch: (statements: D1PreparedStatement[]) => Promise.all(statements.map((s) => s.all())),
     prepare: (sql: string) => ({
       bind: (...values: string[]) => ({
         run: async () => sqlite.query(sql).run(...values),
@@ -82,6 +87,56 @@ describe('daily persistence', () => {
       daily('2026-12-10'),
       daily('2026-12-12', 7),
     ])
+  })
+})
+
+describe('page engagement', () => {
+  test('sums each view once with multiple or no GitHub targets and no daily import', async () => {
+    sqlite.exec(`INSERT INTO page_engagement
+      (view_id, date, path, seq, visible_ms, scroll_depth, github_clicks, contact_clicks) VALUES
+      ('a', '2026-12-10', '/', 3, 2400, 40, '{"profile":1,"trev":2}', 1),
+      ('b', '2026-12-10', '/', 1, 1000, 20, '{}', 0),
+      ('c', '2026-12-10', '/works', 1, 5000, 80, '{"trev":1}', 0),
+      ('d', '2026-12-11', '/', 1, 100, 0, '{}', 0),
+      ('e', '2026-12-12', '/', 1, 500, 50, '{"profile":3}', 1)`)
+    const data = await readEngagement(db, '2026-12-10', '2026-12-11')
+    expect(data.engagement).toEqual([
+      {
+        date: '2026-12-10',
+        path: '/',
+        views: 2,
+        visibleMs: 3400,
+        scrollDepth: 60,
+        githubClicks: 3,
+        contactClicks: 1,
+      },
+      {
+        date: '2026-12-10',
+        path: '/works',
+        views: 1,
+        visibleMs: 5000,
+        scrollDepth: 80,
+        githubClicks: 1,
+        contactClicks: 0,
+      },
+      {
+        date: '2026-12-11',
+        path: '/',
+        views: 1,
+        visibleMs: 100,
+        scrollDepth: 0,
+        githubClicks: 0,
+        contactClicks: 0,
+      },
+    ])
+    expect(data.githubProjects).toEqual([
+      { date: '2026-12-10', label: 'profile', value: 1 },
+      { date: '2026-12-10', label: 'trev', value: 3 },
+    ])
+    expect(await readEngagement(db, '2026-12-08', '2026-12-09')).toEqual({
+      engagement: [],
+      githubProjects: [],
+    })
   })
 })
 
