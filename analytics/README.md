@@ -79,7 +79,7 @@ bun run analytics:deploy --dry-run
 | `ACCESS_AUD` | 上記の Access アプリの Application Audience（AUD） |
 | `ACCESS_EMAIL` | 本人のログインメールアドレス |
 
-3. 対象アカウントで CLI にログインし、[共有設定](./database.js) の D1 名と UUID が対象のものと一致することを確認します。
+3. 対象アカウントで CLI にログインし、[共有設定](./database.js) の UUID が `portfolio-analytics` のものと一致することを確認します。
    新しい環境では先に D1 を作成し、共有設定を更新します。リポジトリのルートでマイグレーションを適用し、解析画面、公開サイトの順でデプロイします。設定済みの環境での更新は `--secrets-file` を省略します。
 
 ```sh
