@@ -1,4 +1,5 @@
 import { bindings, defineConfig } from 'cf/config'
+import { analyticsDatabase } from './analytics/database.js'
 
 export default defineConfig({
   worker: {
@@ -15,6 +16,7 @@ export default defineConfig({
       GITHUB_CONTRIBUTIONS_KV: bindings.kv({
         id: '726988350fa8413ab13de6805bce74f8',
       }),
+      ANALYTICS_DB: bindings.d1(analyticsDatabase),
       ASSETS: bindings.assets(),
     },
   },

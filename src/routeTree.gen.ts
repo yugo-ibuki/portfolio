@@ -16,6 +16,7 @@ import { Route as PresentationRouteImport } from './routes/presentation'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorksRouteImport } from './routes/works'
+import { Route as ApiEventsRouteImport } from './routes/api.events'
 import { Route as ApiGithubContributionsRouteImport } from './routes/api.github-contributions'
 import { Route as BackgroundIndexRouteImport } from './routes/background.index'
 import { Route as BackgroundNameRouteImport } from './routes/background.$name'
@@ -57,6 +58,11 @@ const WorksRoute = WorksRouteImport.update({
   path: '/works',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEventsRoute = ApiEventsRouteImport.update({
+  id: '/api/events',
+  path: '/api/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiGithubContributionsRoute = ApiGithubContributionsRouteImport.update({
   id: '/api/github-contributions',
   path: '/api/github-contributions',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/works': typeof WorksRoute
+  '/api/events': typeof ApiEventsRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
   '/works/swinwin': typeof WorksSwinwinRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/works': typeof WorksRoute
+  '/api/events': typeof ApiEventsRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
   '/works/swinwin': typeof WorksSwinwinRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/works': typeof WorksRoute
+  '/api/events': typeof ApiEventsRoute
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/background/$name': typeof BackgroundNameRoute
   '/works_/swinwin': typeof WorksSwinwinRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/works'
+    | '/api/events'
     | '/api/github-contributions'
     | '/background/$name'
     | '/works/swinwin'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/works'
+    | '/api/events'
     | '/api/github-contributions'
     | '/background/$name'
     | '/works/swinwin'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/works'
+    | '/api/events'
     | '/api/github-contributions'
     | '/background/$name'
     | '/works_/swinwin'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorksRoute: typeof WorksRoute
+  ApiEventsRoute: typeof ApiEventsRoute
   ApiGithubContributionsRoute: typeof ApiGithubContributionsRoute
   BackgroundNameRoute: typeof BackgroundNameRoute
   WorksSwinwinRoute: typeof WorksSwinwinRoute
@@ -237,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/events': {
+      id: '/api/events'
+      path: '/api/events'
+      fullPath: '/api/events'
+      preLoaderRoute: typeof ApiEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/github-contributions': {
       id: '/api/github-contributions'
       path: '/api/github-contributions'
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorksRoute: WorksRoute,
+  ApiEventsRoute: ApiEventsRoute,
   ApiGithubContributionsRoute: ApiGithubContributionsRoute,
   BackgroundNameRoute: BackgroundNameRoute,
   WorksSwinwinRoute: WorksSwinwinRoute,

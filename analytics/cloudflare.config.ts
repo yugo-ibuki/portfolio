@@ -1,4 +1,5 @@
 import { bindings, defineConfig, triggers } from 'cf/config'
+import { analyticsDatabase } from './database.js'
 
 export default defineConfig({
   worker: {
@@ -13,7 +14,7 @@ export default defineConfig({
     triggers: [triggers.scheduled({ schedule: '0 16 * * *' })],
     env: {
       ASSETS: bindings.assets(),
-      DB: bindings.d1({ name: 'portfolio-analytics' }),
+      DB: bindings.d1(analyticsDatabase),
       ANALYTICS_ACCOUNT_ID: bindings.secret(),
       ANALYTICS_SITE_TAG: bindings.secret(),
       ANALYTICS_API_TOKEN: bindings.secret(),
