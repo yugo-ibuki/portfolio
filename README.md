@@ -41,6 +41,12 @@ Workers Builds のコマンドには、ビルドで `bun run build`、本番デ�
 Cloudflare Web Analytics は本番ドメインの自動挿入を利用しています。
 手動の解析スクリプトを追加しないでください。
 
+## アクセス解析
+
+`analytics/` は日別の流入を集計する、本人用の独立した Worker です。
+`bun run analytics:dev` で画面を確認できます。実測値の読み込み、日次バッチ、D1、Cloudflare Access の設定は
+[アクセス解析の README](./analytics/README.md) を参照してください。
+
 ## MCP サーバー
 
 公開プロフィールや作品などをJSONで取得する、認証必須の別Workerを用意しています。
