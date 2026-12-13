@@ -38,12 +38,12 @@ Cloudflare Workers Builds の本番ブランチは `release` です。公開す�
 Workers Builds のコマンドには、ビルドで `bun run build`、本番デプロイで `bun run deploy`、
 本番以外のバージョンアップロードで `bun run upload` を使用します。
 
-Cloudflare Web Analytics は本番ドメインの自動挿入を利用しています。
-手動の解析スクリプトを追加しないでください。
+Cloudflare Web Analytics のタグは本番ドメインに自動挿入されます。手動で重複設置しないでください。
 
 ## アクセス解析
 
-`analytics/` は日別の流入を集計する、本人用の独立した Worker です。
+`analytics/` は日別の流入とサイト内での行動を集計する本人用の Worker です。
+公開サイトは滞在時間、スクロール到達率、GitHub とメールのクリックを `POST /api/events` に送り、同じ D1 に保存します。
 `bun run analytics:dev` で画面を確認できます。実測値の読み込み、日次バッチ、D1、Cloudflare Access の設定は
 [アクセス解析の README](./analytics/README.md) を参照してください。
 

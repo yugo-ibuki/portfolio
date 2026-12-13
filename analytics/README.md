@@ -1,7 +1,7 @@
 # ポートフォリオのアクセス解析
 
-`y-ibuki91.app` の Cloudflare Web Analytics を集計し、本人用のダッシュボードに表示します。
-公開サイトと MCP とは別の Worker です。サイト側の計測タグは既存の自動挿入を使います。
+`y-ibuki91.app` の流入とサイト内での行動を[本人用のダッシュボード](https://analytics.y-ibuki91.app/)に表示します。
+公開サイトと MCP とは別の Worker です。流入は自動挿入された Cloudflare Web Analytics のタグ、滞在時間などはサイト側のコードで計測します。
 [Worker の入口](./src/index.ts) はハンドラーの登録だけを行い、HTTP リクエストは [handleRequest()](./src/server.ts)、定期実行は [handleScheduled()](./src/jobs/collect.ts) が処理します。
 
 ## 画面を開く
@@ -14,15 +14,18 @@ bun run analytics:dev
 ```
 
 取得用の設定がない場合は「デモデータ」と明記したサンプルを表示します。
-実測値が入っているローカルの D1 を読むには、代わりに次のコマンドで起動します。
+ローカルの D1 を使う場合は、リポジトリのルートからテーブルを準備して起動します。
 
 ```sh
+D1_ID=$(bun -e "import { analyticsDatabase } from './analytics/database.js'; console.log(analyticsDatabase.id)")
+bunx cf d1 migrations apply "$D1_ID" --dir ./analytics/migrations --local
 ANALYTICS_LOCAL_D1=true bun run analytics:dev
 ```
 
 開発時の認証省略は `127.0.0.1` と `localhost` に限定しています。サーバーを外部に公開しないでください。
-ローカルの D1 は本番と別です。新規のローカル DB では、開発サーバーの Cloudflare Explorer で
-DB に [初期 SQL](./migrations/0001_daily_analytics.sql) を一度実行します。実測値や秘密情報は Git に含めません。
+別のターミナルで `bun dev` を実行して [公開サイトの開発版](http://localhost:3000/) を操作します。
+両方の Worker はルートの `.cloudflare/state` 内のローカル D1 を共有します。本番や以前の `analytics/.cloudflare/state` とは別です。
+実測値や秘密情報は Git に含めません。
 
 ## 数字の読み方
 
@@ -31,6 +34,16 @@ DB に [初期 SQL](./migrations/0001_daily_analytics.sql) を一度実行しま
 - 閲覧ページの構成比には PV を使います。表示速度は日ごとの LCP の75パーセンタイルです。
 - 欠測と訪問ゼロを区別し、比較する両期間が揃った場合だけ前期間比を計算します。サンプリングの有無が不明な日も表示します。
 - `GET /api/dashboard?days=7&end=YYYY-MM-DD` は対象期間と直前の同じ日数のデータを返します。終了日を省略すると前日までの集計になります。
+
+## 閲覧とリンクの利用
+
+1. [usePageEngagement](../src/features/analytics/usePageEngagement.ts) が、ページを表示するごとに一時的な ID を作ります。別のタブを見ている時間を除き、画面が表示された時間を累積します。表示したまま離席した時間は含みます。
+2. 表示中は60秒ごと、リンクを押したとき、タブが非表示になったとき、ページを移動したときに、累計値を公開サイトの `POST /api/events` に送ります。リンクは掲載中の GitHub プロフィールとリポジトリ、メールリンクが対象です。問い合わせの送信完了は計測しません。
+3. [受信処理](../src/features/analytics/ingest.ts) が送信元・項目・サイズ・値を検証し、同じ ID の新しい連番だけを D1 の `page_engagement` に保存します。日付は最初の受信日（日本時間）です。テーブルに IP、メールアドレス、クエリ文字列、ページをまたぐ訪問者 ID は保存しません。
+4. 本人限定の [集計 API](./src/dashboard.ts) がリクエスト時に日別・ページ別の合計と GitHub のリンク先別の回数を取得します。当日分は翌日から表示され、日次バッチでの取り込みは不要です。画面や API には閲覧 ID を返しません。
+
+平均滞在時間と平均スクロール到達率の分母は、独自に計測できた閲覧数です。各閲覧のスクロール可能な距離に対する最も下まで進んだ位置を記録し、1画面に収まるページは100%とします。
+JavaScript が動かない場合や送信に失敗した場合は記録が欠けます。Cloudflare の PV や訪問数とは別集計で、過去の滞在時間を復元したり、個々の流入元と行動を結びつけたりはできません。
 
 ## 日次バッチ
 
@@ -66,12 +79,15 @@ bun run analytics:deploy --dry-run
 | `ACCESS_AUD` | 上記の Access アプリの Application Audience（AUD） |
 | `ACCESS_EMAIL` | 本人のログインメールアドレス |
 
-3. 対象アカウントで CLI にログインし、以下を実行します。初回デプロイ時に [D1 の自動作成](https://developers.cloudflare.com/d1/examples/d1-and-vinext/) を使用します。D1 の管理画面で Worker の `DB` に紐づいた `portfolio-analytics` の UUID を確認し、初回の定時実行前にテーブルを作ります。
+3. 対象アカウントで CLI にログインし、[共有設定](./database.js) の D1 名と UUID が対象のものと一致することを確認します。
+   新しい環境では先に D1 を作成し、共有設定を更新します。リポジトリのルートでマイグレーションを適用し、解析画面、公開サイトの順でデプロイします。設定済みの環境での更新は `--secrets-file` を省略します。
 
 ```sh
-bun run analytics:deploy --secrets-file /absolute/path/to/analytics-secrets.json
-D1_ID='ここを作成されたD1のUUIDに置き換える'
+D1_ID=$(bun -e "import { analyticsDatabase } from './analytics/database.js'; console.log(analyticsDatabase.id)")
+bunx cf d1 migrations list "$D1_ID" --dir ./analytics/migrations
 bunx cf d1 migrations apply "$D1_ID" --dir ./analytics/migrations
+bun run analytics:deploy --secrets-file /absolute/path/to/analytics-secrets.json
+bun run deploy
 ```
 
 4. 未ログイン時に画面と API の両方が保護され、本人でログインすると開けることを確認します。
@@ -81,7 +97,7 @@ bunx cf d1 migrations apply "$D1_ID" --dir ./analytics/migrations
 ## D1 の型と保存先
 
 `D1Database` は `bun run analytics:typecheck` 内の `cf workers types` で生成される型です。
-実行時は [Worker の設定](./cloudflare.config.ts) で紐づけたデータベースを `env.DB` から操作します。
+実行時は [解析 Worker](./cloudflare.config.ts) の `env.DB` と [公開サイト](../cloudflare.config.ts) の `env.ANALYTICS_DB` が同じ D1 を参照します。
 型生成やローカルビルドだけで、本番のデータベースやテーブルが作られることはありません。
 Workers Free でも D1 を使用できます。利用前に [料金](https://developers.cloudflare.com/d1/platform/pricing/) と
 [アカウントや DB ごとの上限](https://developers.cloudflare.com/d1/platform/limits/) を確認してください。
