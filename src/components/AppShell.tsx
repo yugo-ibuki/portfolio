@@ -6,11 +6,13 @@ import { Providers } from './Providers'
 import { Toaster } from './components/ui/toaster'
 import { PixiHeadingGlitch } from './PixiHeadingGlitch'
 import PageTransition from './PageTransition'
+import { usePageEngagement } from '@/features/analytics/usePageEngagement'
 
 const EMAIL_ADDRESS = 'y.ibuki91@gmail.com'
 
 export const AppShell = ({ children }: { children: ReactNode }) => {
   const pathname = useLocation({ select: (location) => location.pathname })
+  usePageEngagement(pathname)
 
   return (
     <Providers>
