@@ -67,7 +67,7 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.11.0",
-    "@cloudflare/vite-plugin": "2.0.0-rc.9",
+    "@cloudflare/vite-plugin": "2.2.0",
     "@happy-dom/global-registrator": "^20.9.0",
     "@modelcontextprotocol/client": "2.4.0",
     "@shadcn/ui": "^0.0.4",
