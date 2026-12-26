@@ -24,7 +24,7 @@ const sectionDescriptions = {
   works: 'Read portfolio projects, source and live links, and available project details.',
   background: 'Read side work and mentoring activities, dates and reference links.',
   experience:
-    'Read employment history and job titles. Null end dates mean ongoing; masked names are preserved.',
+    'Read employment history and job titles, including optional role summaries and highlights. Null end dates mean ongoing; masked names are preserved.',
   education: 'Read education history, institutions, locations and majors.',
   certificates: 'Read qualifications, certificate categories and published scores or levels.',
   publications: 'Read publications, publication dates, contributions and links.',

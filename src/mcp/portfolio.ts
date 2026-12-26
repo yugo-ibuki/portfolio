@@ -126,6 +126,8 @@ const schemas = {
       startDate: z.string(),
       endDate: z.string().nullable(),
       jobTitle: z.string(),
+      summary: z.string().optional(),
+      highlights: stringList.optional(),
     })
   ),
   education: z.array(z.object({ name: z.string(), place: z.string(), major: z.string() })),

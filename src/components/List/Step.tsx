@@ -10,6 +10,8 @@ export const Step: FC = () => {
         const formattedStartDate = formatDate(ex.startDate)
         const formattedEndDate = ex.endDate ? formatDate(ex.endDate) : 'present'
         const duration = calculateDuration(ex.startDate, ex.endDate)
+        const highlights = ex.highlights ?? []
+        const hasHighlights = highlights.length > 0
 
         return (
           <div
@@ -35,6 +37,16 @@ export const Step: FC = () => {
             <div className="col-start-2 row-start-2 mt-2 space-y-1 sm:col-start-3 sm:row-start-1 sm:mt-0">
               <h3 className="text-lg font-medium">{ex.title}</h3>
               <p className="text-muted-foreground">{ex.jobTitle}</p>
+              {ex.summary && (
+                <p className="pt-2 text-sm leading-relaxed text-muted-foreground">{ex.summary}</p>
+              )}
+              {hasHighlights && (
+                <ul className="list-disc space-y-1 pl-5 pt-2 text-sm leading-relaxed text-foreground/80">
+                  {highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         )

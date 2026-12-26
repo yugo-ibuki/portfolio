@@ -98,7 +98,7 @@ Authorization: Bearer <token>
 | `get_skills` | カテゴリ別のスキル・経験年数・習熟度 |
 | `get_works` | 作品・ソースと公開先のリンク・詳細 |
 | `get_background` | 副業・メンタリング・参考リンク |
-| `get_experience` | 職歴・役職・在籍期間 |
+| `get_experience` | 職歴・役職・在籍期間・職務概要・主な実績 |
 | `get_education` | 学歴・所在地・専攻 |
 | `get_certificates` | 資格・スコア・レベル |
 | `get_publications` | 出版・公開日・貢献内容 |
